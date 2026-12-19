@@ -26,11 +26,12 @@ function onAnchorClick(event) {
   if (hash !== '#' && !document.getElementById(hash.slice(1))) return;
 
   event.preventDefault();
-  // Navbar links jump straight to the section; other in-page links glide there.
-  // `immediate` also cancels any wheel glide still running, so it cannot pull the page off target.
+  // Links inside a [data-jump-links] area (header, footer) jump straight to the section;
+  // other in-page links glide there. `immediate` also cancels any wheel glide still running,
+  // so it cannot pull the page off target.
   // The header offset comes from `scroll-padding-top` on <html>, which Lenis reads.
-  const inNavbar = link.closest('[data-header]') !== null;
-  lenis.scrollTo(hash, inNavbar ? { immediate: true } : { duration: ANCHOR_SCROLL_DURATION });
+  const jump = link.closest('[data-jump-links]') !== null;
+  lenis.scrollTo(hash, jump ? { immediate: true } : { duration: ANCHOR_SCROLL_DURATION });
 }
 
 export function initSmoothScroll() {
