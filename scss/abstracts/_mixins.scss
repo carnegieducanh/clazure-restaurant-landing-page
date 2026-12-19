@@ -8,6 +8,13 @@
   }
 }
 
+// Below a breakpoint, for the few rules that only phones/tablets need: @include mq-below(lg) { … }
+@mixin mq-below($breakpoint) {
+  @media (width < #{map.get($breakpoints, $breakpoint)}) {
+    @content;
+  }
+}
+
 // Inline padding that lines content up with the centered container,
 // so full-width sections need no extra wrapper element.
 @mixin container($gutter: $gutter) {

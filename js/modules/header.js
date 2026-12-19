@@ -1,3 +1,5 @@
+import { setSmoothScrollPaused } from './smooth-scroll.js';
+
 const SCROLL_THRESHOLD = 24;
 const desktopQuery = window.matchMedia('(min-width: 1024px)');
 
@@ -26,6 +28,9 @@ function initMobileNav(header) {
     header.classList.toggle('header--open', open);
     toggle.setAttribute('aria-expanded', String(open));
     document.documentElement.style.overflow = open ? 'hidden' : '';
+    // Lenis scrolls the page from JavaScript, so it has to be paused too.
+    // Closing runs before the anchor scroll (this listener is closer to the link than the document one).
+    setSmoothScrollPaused(open);
     // Keeps keyboard focus inside the menu while it covers the page
     pageContent.forEach((element) => {
       element.inert = open;
