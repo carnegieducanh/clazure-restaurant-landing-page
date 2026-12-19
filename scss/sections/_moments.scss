@@ -1,0 +1,54 @@
+@use '../abstracts' as *;
+
+// 特別な日に… · photo on the left, underlined title and text on the right
+.moments {
+  padding-block: $section-y;
+  background-color: $bg-dark-alt;
+  color: $text-on-dark;
+
+  @include container($space-4);
+
+  &__list {
+    display: grid;
+    gap: $space-6;
+    margin-top: $stack-lg;
+  }
+
+  &__item {
+    display: grid;
+    grid-template:
+      'image title' auto
+      'image text' 1fr / minmax(0, 34%) minmax(0, 1fr);
+    column-gap: $space-4;
+  }
+
+  &__image {
+    grid-area: image;
+
+    @include cover-image(6 / 5);
+  }
+
+  &__title {
+    grid-area: title;
+    padding-bottom: $space-2;
+    border-bottom: 1px solid $border-on-dark-subtle;
+    font-size: $fs-subheading-jp;
+    line-height: 1.6;
+    letter-spacing: 0.05em;
+  }
+
+  &__text {
+    grid-area: text;
+    margin-top: $space-3;
+    color: $text-on-dark-2;
+
+    @include text-body-sm;
+  }
+
+  @include mq(md) {
+    &__list {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: fluid(32, 48);
+    }
+  }
+}

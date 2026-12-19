@@ -1,0 +1,36 @@
+@use '../abstracts' as *;
+
+// Outline button · H 40 · padding 0 24 · 1px border
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  min-height: 40px;
+  padding: $space-2 $btn-px;
+  border: 1px solid $border-on-light;
+  color: $text-secondary;
+  line-height: 1.5;
+  text-align: center;
+  transition:
+    color $transition,
+    border-color $transition;
+
+  @include text-meta;
+
+  &:hover {
+    border-color: $accent-on-light;
+    color: $accent-on-light;
+  }
+
+  // On dark sections
+  &--inverse {
+    border-color: $border-on-dark;
+    color: $text-on-dark;
+
+    &:hover {
+      border-color: $accent-on-dark;
+      color: $accent-on-dark;
+    }
+  }
+}

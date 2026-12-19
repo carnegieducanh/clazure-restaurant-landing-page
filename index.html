@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clazure｜東京・青山のフレンチレストラン</title>
+  <meta name="description" content="東京・青山のフレンチレストラン Clazure。季節の食材とワインが彩る上質なひとときを。ディナーコース、記念日のご利用、フロアのご案内、営業時間・アクセスはこちら。">
+  <meta name="theme-color" content="#26201a">
+
+  <!-- Open Graph: replace og:image with an absolute URL when the site is published -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Clazure">
+  <meta property="og:title" content="Clazure｜東京・青山のフレンチレストラン">
+  <meta property="og:description" content="季節の食材とワインが彩る上質なひととき。東京・青山のフレンチレストラン Clazure。">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Shippori+Mincho:wght@400;500&display=swap">
+  <link rel="stylesheet" href="css/main.css">
+
+  <script src="https://cdn.jsdelivr.net/npm/scrollreveal@4.0.9/dist/scrollreveal.min.js" defer></script>
+  <script src="js/main.js" type="module"></script>
+</head>
+<body>
+  <!-- Icon sprite: paths from Remix Icon (arrow-right-s-fill, play-line, arrow-right-up-line) -->
+  <svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="icon-caret" viewBox="0 0 24 24">
+      <path d="M16 12L10 18V6L16 12Z"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M16.3944 11.9998L10 7.73686V16.2628L16.3944 11.9998ZM19.376 12.4158L8.77735 19.4816C8.54759 19.6348 8.23715 19.5727 8.08397 19.3429C8.02922 19.2608 8 19.1643 8 19.0656V4.93408C8 4.65794 8.22386 4.43408 8.5 4.43408C8.59871 4.43408 8.69522 4.4633 8.77735 4.51806L19.376 11.5838C19.6057 11.737 19.6678 12.0474 19.5146 12.2772C19.478 12.3321 19.4309 12.3792 19.376 12.4158Z"/>
+    </symbol>
+    <symbol id="icon-external" viewBox="0 0 24 24">
+      <path d="M16.0037 9.41421L7.39712 18.0208L5.98291 16.6066L14.5895 8H7.00373V6H18.0037V17H16.0037V9.41421Z"/>
+    </symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">本文へスキップ</a>
+
+  <header class="header" data-header>
+    <a class="header__logo" href="#top" lang="en">Clazure</a>
+    <button class="header__toggle" type="button" aria-label="メニュー" aria-expanded="false" aria-controls="global-nav" data-nav-toggle hidden>
+      <span class="header__toggle-icon"></span>
+    </button>
+    <nav class="header__nav" id="global-nav" aria-label="グローバルナビゲーション" data-nav>
+      <ul class="header__menu">
+        <li><a class="header__link" href="#cuisine">料理</a></li>
+        <li><a class="header__link" href="#course">コース</a></li>
+        <li><a class="header__link" href="#floor">フロア</a></li>
+        <li><a class="header__link" href="#access">店舗情報</a></li>
+        <li><a class="header__link" href="#reservation">ご予約</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===== Hero ===== -->
+    <section class="hero" id="top">
+      <img class="hero__image"
+        src="assets/images/hero.webp"
+        srcset="assets/images/hero-sm.webp 750w, assets/images/hero.webp 1254w"
+        sizes="100vw"
+        width="1254" height="1254"
+        alt="夕暮れの東京の街並みを望む、キャンドルが灯るダイニング"
+        fetchpriority="high">
+      <h1 class="hero__logo" lang="en">Clazure</h1>
+      <p class="hero__tagline">季節の食材とワインが彩る<br>上質なひととき</p>
+      <ul class="hero__actions">
+        <li class="hero__action"><a class="hero__link hero__link--tel" href="tel:0312345678"><span lang="en">Tel</span> 03-1234-5678</a></li>
+        <li class="hero__action">
+          <a class="hero__link" href="#course">
+            コースを見る・予約する
+            <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-caret"></use></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Special occasions ===== -->
+    <section class="moments" id="moments">
+      <h2 class="section-title" data-reveal>特別な日に、心ほどけるひとときを</h2>
+      <ul class="moments__list">
+        <li class="moments__item" data-reveal>
+          <img class="moments__image" src="assets/images/moment-occasion.webp" width="600" height="500" alt="グリーンとキャンドルが彩る、やわらかな灯りのダイニング" loading="lazy" decoding="async">
+          <h3 class="moments__title">大切な人と過ごす理由がある。</h3>
+          <p class="moments__text">料理だけでなく、空間やサービスまで丁寧に整え、訪れる人の心に残る時間をお届けします。</p>
+        </li>
+        <li class="moments__item" data-reveal>
+          <img class="moments__image" src="assets/images/moment-escape.webp" width="600" height="500" alt="夜景を望む窓際のテーブル席" loading="lazy" decoding="async">
+          <h3 class="moments__title">日常から少し離れる。</h3>
+          <p class="moments__text">落ち着いた空間で、会話も食事もゆっくり楽しめる席です。</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===== Seasonal cuisine ===== -->
+    <section class="cuisine" id="cuisine" aria-labelledby="cuisine-title">
+      <h2 class="visually-hidden" id="cuisine-title">季節の料理</h2>
+      <ul class="cuisine__list">
+        <li class="cuisine__item">
+          <div class="cuisine__body" data-reveal>
+            <h3 class="cuisine__title">旬の野菜</h3>
+            <p class="cuisine__text">素材の魅力を引き出す<br>丁寧な仕立て</p>
+          </div>
+          <img class="cuisine__image" src="assets/images/cuisine-vegetable.webp" width="720" height="720" alt="グリーンアスパラガスと帆立、食用花を添えた前菜" loading="lazy" decoding="async">
+        </li>
+        <li class="cuisine__item">
+          <div class="cuisine__body" data-reveal>
+            <h3 class="cuisine__title">季節の魚料理</h3>
+            <p class="cuisine__text">香りと温度に<br>こだわったバランス</p>
+          </div>
+          <img class="cuisine__image" src="assets/images/cuisine-fish.webp" width="720" height="720" alt="皮目を香ばしく焼いた白身魚のポワレ" loading="lazy" decoding="async">
+        </li>
+        <li class="cuisine__item">
+          <div class="cuisine__body" data-reveal>
+            <h3 class="cuisine__title">季節の肉料理</h3>
+            <p class="cuisine__text">食感と旨味を<br>引き立てる構成</p>
+          </div>
+          <img class="cuisine__image" src="assets/images/cuisine-meat.webp" width="720" height="720" alt="赤ワインソースを添えた牛肉のロースト" loading="lazy" decoding="async">
+        </li>
+      </ul>
+      <div class="cuisine__more">
+        <a class="button button--inverse" href="#course">
+          料理のこだわりを見る
+          <svg class="icon icon--sm" aria-hidden="true"><use href="#icon-play"></use></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== Dinner courses ===== -->
+    <section class="course" id="course">
+      <h2 class="section-title" data-reveal>ディナーコース例</h2>
+      <div class="course__list">
+        <article class="course-plan" data-reveal>
+          <h3 class="course-plan__title" lang="en"><span lang="fr">LUMIÈRE</span> Seasonal Course</h3>
+          <p class="course-plan__lead">季節の食材を味わう、スタンダードコース</p>
+          <p class="course-plan__date"><time datetime="2026-10">2026/10</time></p>
+          <p class="course-plan__price">¥8,800<small class="course-plan__tax">（税込）</small></p>
+          <h4 class="course-plan__heading">コース内容</h4>
+          <ul class="course-plan__menu">
+            <li>季節野菜のテリーヌ</li>
+            <li>きのこのポタージュ</li>
+            <li>真鯛のポワレ</li>
+            <li>国産牛のロースト</li>
+            <li>季節果実のタルト</li>
+          </ul>
+          <img class="course-plan__photo" src="assets/images/plan-scallop.webp" width="560" height="560" alt="帆立と彩り野菜の前菜" loading="lazy" decoding="async">
+          <img class="course-plan__photo" src="assets/images/plan-sea-bream.webp" width="560" height="560" alt="真鯛のポワレ" loading="lazy" decoding="async">
+        </article>
+
+        <hr class="course__divider">
+
+        <article class="course-plan" data-reveal>
+          <h3 class="course-plan__title" lang="en">Anniversary Course</h3>
+          <p class="course-plan__lead">記念日のための特別なディナーコース</p>
+          <p class="course-plan__price">¥15,000<small class="course-plan__tax">（税込）</small></p>
+          <h4 class="course-plan__heading">コース内容</h4>
+          <ul class="course-plan__menu">
+            <li>アミューズ</li>
+            <li>帆立と季節野菜の前菜</li>
+            <li>本日の鮮魚のポワレ</li>
+            <li>黒毛和牛のロースト</li>
+            <li>洋梨のコンポート</li>
+            <li>アニバーサリープレート</li>
+          </ul>
+          <img class="course-plan__photo" src="assets/images/plan-wagyu.webp" width="560" height="560" alt="黒毛和牛のロースト" loading="lazy" decoding="async">
+          <img class="course-plan__photo" src="assets/images/plan-lobster.webp" width="560" height="560" alt="オマール海老のロースト" loading="lazy" decoding="async">
+        </article>
+      </div>
+      <a class="button button--inverse course__button" href="#reservation" data-reveal>コースを予約する</a>
+    </section>
+
+    <!-- ===== Space & service ===== -->
+    <section class="space" id="space">
+      <h2 class="section-title" data-reveal>空間・サービスの価値</h2>
+      <p class="space__text" data-reveal>心地よい空間と丁寧なおもてなしが、<br>大切な人との時間をより特別に彩ります。</p>
+      <div class="space__gallery">
+        <figure class="space__figure" data-reveal>
+          <figcaption class="space__label" lang="en">Birthday</figcaption>
+          <img class="space__image" src="assets/images/space-birthday.webp" width="480" height="840" alt="キャンドルを灯したバースデーケーキ" loading="lazy" decoding="async">
+        </figure>
+        <figure class="space__figure" data-reveal>
+          <figcaption class="space__label" lang="en">Anniversary</figcaption>
+          <img class="space__image" src="assets/images/space-anniversary.webp" width="480" height="840" alt="シャンパングラスとキャンドルが並ぶ記念日のテーブル" loading="lazy" decoding="async">
+        </figure>
+        <figure class="space__figure" data-reveal>
+          <figcaption class="space__label" lang="en">Special Dinner</figcaption>
+          <img class="space__image" src="assets/images/space-dinner.webp" width="480" height="840" alt="ワイングラスとキャンドルが灯る夜のテーブル" loading="lazy" decoding="async">
+        </figure>
+      </div>
+    </section>
+
+    <!-- ===== Quick links ===== -->
+    <nav class="quick-links" aria-labelledby="quick-links-title">
+      <h2 class="quick-links__title" id="quick-links-title" lang="en">Clazure・DINING</h2>
+      <ul class="quick-links__list">
+        <li><a class="quick-links__link" href="#reservation">空席確認<span class="quick-links__sub" lang="en">Availability</span></a></li>
+        <li><a class="quick-links__link" href="#reservation">お問い合わせ<span class="quick-links__sub" lang="en">Contact</span></a></li>
+        <li><a class="quick-links__link" href="#course">コース詳細・ご予約<span class="quick-links__sub" lang="en">Menu &amp; Reservation</span></a></li>
+      </ul>
+    </nav>
+
+    <!-- ===== Floor map & rooms ===== -->
+    <section class="floor" id="floor">
+      <h2 class="section-title section-title--en" lang="en" data-reveal>Floor map</h2>
+      <div class="floor__map" data-reveal>
+        <img src="assets/images/floor-map.webp" width="654" height="1118" alt="店内のフロアマップ。01 個室は上部、02 テーブル席は中央、03 ソファー席は左側の窓際、04 カウンター席は右側にあります。" loading="lazy" decoding="async">
+        <span class="floor__badge" style="--x: 39%; --y: 17%;" aria-hidden="true">01</span>
+        <span class="floor__badge" style="--x: 51%; --y: 50%;" aria-hidden="true">02</span>
+        <span class="floor__badge" style="--x: 21%; --y: 66%;" aria-hidden="true">03</span>
+        <span class="floor__badge" style="--x: 80%; --y: 41%;" aria-hidden="true">04</span>
+      </div>
+      <ol class="floor__rooms">
+        <li class="room-card" data-reveal>
+          <h3 class="room-card__title"><span class="room-card__number">01</span><span class="room-card__name" lang="en">Private Room</span></h3>
+          <img class="room-card__image" src="assets/images/room-private.webp" width="800" height="480" alt="壁面の灯りがやわらかな個室" loading="lazy" decoding="async">
+          <p class="room-card__text">大切な人たちとの特別な時間に<br>ご利用いただける<br>個室をご用意しております。</p>
+        </li>
+        <li class="room-card" data-reveal>
+          <h3 class="room-card__title"><span class="room-card__number">02</span><span class="room-card__name" lang="en">Table Seating</span></h3>
+          <img class="room-card__image" src="assets/images/room-table.webp" width="800" height="480" alt="夕景を望むテーブル席" loading="lazy" decoding="async">
+          <p class="room-card__text">落ち着いた雰囲気の<br>テーブル席。<br>ゆったりとお食事を<br>お楽しみいただけます。</p>
+        </li>
+        <li class="room-card" data-reveal>
+          <h3 class="room-card__title"><span class="room-card__number">03</span><span class="room-card__name" lang="en">Sofa Seat</span></h3>
+          <img class="room-card__image" src="assets/images/room-sofa.webp" width="800" height="480" alt="夕暮れの街並みが広がる窓際のお席" loading="lazy" decoding="async">
+          <p class="room-card__text">カップルや少人数での<br>ご利用におすすめの<br>ソファー席です。</p>
+        </li>
+        <li class="room-card" data-reveal>
+          <h3 class="room-card__title"><span class="room-card__number">04</span><span class="room-card__name" lang="en">Counter Seat</span></h3>
+          <img class="room-card__image" src="assets/images/room-counter.webp" width="800" height="480" alt="キッチンに面したカウンター席" loading="lazy" decoding="async">
+          <p class="room-card__text">シェフの技を間近で楽しめる<br>カウンター席。<br>お一人でも<br>気軽にご利用いただけます。</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== Shop information ===== -->
+    <section class="info" id="access" aria-labelledby="info-title">
+      <h2 class="visually-hidden" id="info-title">店舗情報</h2>
+      <dl class="info__list" data-reveal>
+        <div class="info__group">
+          <dt class="info__term">住所</dt>
+          <dd class="info__detail">
+            <address class="info__address">東京都港区南青山3-12-8 <span lang="en">Clazure Aoyama 5F</span></address>
+            <a class="button info__button" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%AF%E5%8C%BA%E5%8D%97%E9%9D%92%E5%B1%B13-12-8" target="_blank" rel="noopener">
+              <span lang="en">Google Map</span>
+              <svg class="icon" aria-hidden="true"><use href="#icon-external"></use></svg>
+            </a>
+          </dd>
+        </div>
+        <div class="info__group">
+          <dt class="info__term">営業時間</dt>
+          <dd class="info__detail">
+            <dl class="info__hours">
+              <div class="info__row">
+                <dt class="info__label" lang="en">LUNCH</dt>
+                <dd class="info__time">11:30〜14:30（L.O. 13:30）</dd>
+              </div>
+              <div class="info__row">
+                <dt class="info__label" lang="en">DINNER</dt>
+                <dd class="info__time">17:30〜22:30（L.O. 21:00）</dd>
+              </div>
+            </dl>
+          </dd>
+        </div>
+        <div class="info__row">
+          <dt class="info__term">定休日</dt>
+          <dd class="info__value">火曜日</dd>
+        </div>
+      </dl>
+    </section>
+  </main>
+
+  <footer class="footer" id="reservation">
+    <a class="footer__logo" href="#top" lang="en">Clazure</a>
+    <svg class="footer__emblem" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="24" r="24"/>
+      <text class="footer__emblem-letter" x="24" y="32" text-anchor="middle">C</text>
+    </svg>
+    <a class="footer__tel" href="tel:0312345678">03-1234-5678</a>
+    <!-- TODO: link to the online booking system once it is decided -->
+    <a class="button button--inverse" href="#reservation">コースを予約する</a>
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      <ul class="footer__menu">
+        <li class="footer__item"><a class="footer__link" href="#cuisine">料理</a></li>
+        <li class="footer__item"><a class="footer__link" href="#course">コース</a></li>
+        <li class="footer__item"><a class="footer__link" href="#floor">フロア</a></li>
+        <li class="footer__item"><a class="footer__link" href="#access">店舗情報</a></li>
+      </ul>
+    </nav>
+  </footer>
+</body>
+</html>

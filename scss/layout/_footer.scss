@@ -1,0 +1,89 @@
+@use '../abstracts' as *;
+
+// Logo · emblem · phone · booking button (also the #reservation target),
+// then a ruled row of links, centered on every screen size
+.footer {
+  display: grid;
+  justify-items: center;
+  gap: $space-4;
+  padding: fluid(40, 72) $gutter;
+  background-color: $bg-dark-alt;
+  color: $text-on-dark;
+  text-align: center;
+
+  &__logo {
+    font-family: $font-en;
+    font-size: $fs-logo;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  &__emblem {
+    width: 52px;
+    height: 52px;
+    fill: $bg-light;
+  }
+
+  &__emblem-letter {
+    fill: $bg-dark-alt;
+    font-family: $font-en;
+    font-size: 30px;
+    font-style: italic;
+  }
+
+  &__tel {
+    margin-top: $space-3;
+    font-family: $font-en;
+    font-size: $fs-meta-en;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+    transition: color $transition;
+
+    &:hover {
+      color: $accent-on-dark;
+    }
+  }
+
+  &__nav {
+    width: min(100%, $container-narrow);
+    margin-top: $space-6;
+    padding-top: $space-3;
+    border-top: 1px solid $border-on-dark-subtle;
+  }
+
+  // One row from 320px up: 料理 ｜ コース ｜ フロア ｜ 店舗情報
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  &__item + &__item {
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 1em;
+      border-left: 1px solid $border-on-dark-subtle;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__link {
+    display: block;
+    padding: $space-3 fluid(8, 24);
+    color: $text-on-dark-2;
+    line-height: 1.5;
+    transition: color $transition;
+
+    @include text-meta;
+
+    &:hover {
+      color: $accent-on-dark;
+    }
+  }
+}

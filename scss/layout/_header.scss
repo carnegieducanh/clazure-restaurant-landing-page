@@ -1,0 +1,155 @@
+@use '../abstracts' as *;
+
+// Transparent over the hero, compact solid bar once the page is scrolled (JS: header--scrolled).
+// The hero already shows the logo, so the header logo appears only in the solid bar or open menu.
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-6;
+  padding-top: $space-4;
+  color: $text-on-dark;
+  transition:
+    padding $transition,
+    background-color $transition;
+
+  @include container;
+
+  &--scrolled {
+    padding-block: $space-3;
+    background-color: $bg-dark;
+  }
+
+  &__logo {
+    font-family: $font-en;
+    font-size: $fs-logo-sm;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity $transition,
+      visibility $transition;
+  }
+
+  &--scrolled &__logo,
+  &--open &__logo {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  // Hamburger: shown by JS (it is useless without it), hidden on desktop
+  &__toggle {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    margin-right: -10px; // optical alignment of the 24px icon with the gutter
+  }
+
+  &__toggle-icon {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    width: 24px;
+    height: 1px;
+    background-color: currentColor;
+    transition: background-color $transition;
+
+    &::before,
+    &::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background-color: currentColor;
+      transition: transform $transition;
+    }
+
+    &::before {
+      top: -8px;
+    }
+
+    &::after {
+      top: 8px;
+    }
+  }
+
+  &--open &__toggle-icon {
+    background-color: transparent;
+
+    &::before {
+      transform: translateY(8px) rotate(45deg);
+    }
+
+    &::after {
+      transform: translateY(-8px) rotate(-45deg);
+    }
+  }
+
+  // Mobile: full-screen overlay painted under the logo and the toggle
+  &__nav {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    display: grid;
+    place-items: center;
+    background-color: $bg-dark;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity $transition,
+      visibility $transition;
+  }
+
+  &--open &__nav {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  &__menu {
+    display: grid;
+    justify-items: center;
+    gap: $space-8;
+  }
+
+  &__link {
+    transition: color $transition;
+
+    @include text-heading-jp;
+
+    &:hover {
+      color: $accent-on-dark;
+    }
+  }
+
+  @include mq(lg) {
+    &__toggle {
+      display: none;
+    }
+
+    &__nav {
+      position: static;
+      z-index: auto;
+      display: block;
+      background: none;
+      opacity: 1;
+      visibility: visible;
+      transition: none;
+    }
+
+    &__menu {
+      display: flex;
+      gap: $space-10;
+    }
+
+    &__link {
+      font-weight: 400;
+
+      @include text-meta;
+    }
+  }
+}

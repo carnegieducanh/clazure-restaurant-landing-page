@@ -1,0 +1,25 @@
+@use 'sass:math';
+
+// Fluid values scale between the mobile artboard and the desktop width of the design
+$viewport-min: 375;
+$viewport-max: 1440;
+
+@function round-to($number, $digits: 3) {
+  $factor: math.pow(10, $digits);
+
+  @return math.div(math.round($number * $factor), $factor);
+}
+
+// rem(24) → 1.5rem
+@function rem($px) {
+  @return round-to(math.div($px, 16)) * 1rem;
+}
+
+// fluid(28, 48) → 28px at a 375px viewport, growing linearly to 48px at 1440px
+@function fluid($min, $max) {
+  $slope: math.div($max - $min, $viewport-max - $viewport-min);
+  $base: rem($min - $slope * $viewport-min);
+  $growth: round-to($slope * 100) * 1vw;
+
+  @return clamp(#{rem($min)}, #{$base} + #{$growth}, #{rem($max)});
+}

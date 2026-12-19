@@ -1,0 +1,61 @@
+@use '../abstracts' as *;
+
+html {
+  scroll-padding-top: $header-height;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background-color: $bg-dark;
+  color: $text-on-dark;
+  font-family: $font-jp;
+  font-size: $fs-body;
+  line-height: 2;
+  line-break: strict;
+  word-break: auto-phrase; // breaks Japanese at phrase boundaries where supported
+  overflow-wrap: anywhere; // …but never lets a long phrase overflow a narrow column
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.skip-link {
+  position: fixed;
+  top: $space-2;
+  left: $space-2;
+  z-index: 200;
+  padding: $space-2 $space-4;
+  background-color: $bg-light;
+  color: $text-primary;
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+  }
+}
+
+// Read by screen readers, hidden on screen (section headings the design leaves out)
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

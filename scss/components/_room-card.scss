@@ -1,0 +1,46 @@
+@use '../abstracts' as *;
+
+// 01 ──── Private Room / photo / centered description
+.room-card {
+  display: grid;
+  align-content: start; // keeps cards in one grid row aligned at the top
+  gap: $space-3;
+  text-align: center;
+
+  &__title {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+    font-family: $font-en;
+    line-height: 1.3;
+
+    // Rule between the number and the name
+    &::after {
+      content: '';
+      flex: 1;
+      order: 1;
+      height: 1px;
+      background-color: $border-on-dark-subtle;
+    }
+  }
+
+  &__number {
+    font-size: $fs-index-number;
+  }
+
+  &__name {
+    order: 2;
+    font-size: $fs-item-title;
+  }
+
+  &__image {
+    @include cover-image(5 / 3);
+  }
+
+  &__text {
+    margin-top: $space-2;
+    color: $text-on-dark-2;
+
+    @include text-body-sm;
+  }
+}

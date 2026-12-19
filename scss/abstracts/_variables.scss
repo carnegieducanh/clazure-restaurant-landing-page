@@ -1,0 +1,119 @@
+@use 'functions' as *;
+
+// =============================================================
+// Color · tier 1 (primitive) — named by hue, never used directly
+// in components. Use the semantic tokens below instead.
+// =============================================================
+$espresso-950: #1c1610;
+$espresso-900: #26201a;
+
+$ivory-200: #ede6d7;
+$ivory-300: #d6ccba;
+
+$olive-700: #3c4038;
+
+$ink-900: #2a2825;
+$ink-600: #5e5850;
+
+$gold-400: #c2a46e;
+$gold-700: #765a2b;
+
+$paper-50: #eeede8;
+$paper-300: #b9bab3;
+
+// =============================================================
+// Color · tier 2 (semantic) — named by role
+// =============================================================
+$bg-dark: $espresso-900; // courses, floor
+$bg-dark-alt: $olive-700; // occasions, space, links, footer
+$bg-deep: $espresso-950; // photo overlays
+$bg-light: $ivory-200; // cuisine, shop information
+
+$text-primary: $ink-900;
+$text-secondary: $ink-600;
+$text-on-dark: $paper-50;
+$text-on-dark-2: $paper-300;
+
+$border-subtle: $ivory-300; // rules on light backgrounds
+$border-on-light: rgba($ink-600, 0.6); // underlines and buttons on light backgrounds
+$border-on-dark: $paper-300; // buttons on dark backgrounds
+$border-on-dark-subtle: rgba($paper-50, 0.2); // rules on dark backgrounds
+
+$accent-on-dark: $gold-400;
+$accent-on-light: $gold-700;
+
+// Text on photos: bg-deep gradient overlay (no shadows in this design system)
+$overlay-gradient: linear-gradient(
+  rgba($bg-deep, 0.45),
+  rgba($bg-deep, 0.1) 25%,
+  rgba($bg-deep, 0.6) 60%,
+  rgba($bg-deep, 0.85)
+);
+
+// =============================================================
+// Typography — mobile size → desktop size
+// =============================================================
+$font-en: 'Cormorant Garamond', 'Times New Roman', serif;
+$font-jp: 'Shippori Mincho', 'Yu Mincho', 'Hiragino Mincho ProN', serif;
+// Plain gothic for practical information (links, address, hours), system fonts only
+$font-sans: 'Helvetica Neue', Arial, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Meiryo, sans-serif;
+
+// Latin · Cormorant Garamond
+$fs-logo: fluid(36, 60);
+$fs-logo-sm: fluid(28, 36);
+$fs-heading-en: fluid(24, 40);
+$fs-course-title: fluid(20, 28);
+$fs-price: fluid(18, 22);
+$fs-index-number: fluid(18, 22);
+$fs-item-title: fluid(16, 20);
+$fs-meta-en: fluid(15, 17);
+$fs-badge: rem(12);
+
+// Japanese · Shippori Mincho
+$fs-heading-jp: fluid(16, 24);
+$fs-subheading-jp: fluid(14, 17);
+$fs-body: fluid(14, 16);
+$fs-body-sm: fluid(13, 14); // also button, nav, meta
+$fs-caption: fluid(12, 13);
+
+// =============================================================
+// Spacing · 4px scale (tier 1) and role tokens (tier 2)
+// =============================================================
+$space-1: 4px;
+$space-2: 8px;
+$space-3: 12px;
+$space-4: 16px;
+$space-6: 24px;
+$space-8: 32px;
+$space-10: 40px;
+$space-12: 48px;
+$space-16: 64px;
+
+$section-y: fluid(40, 96);
+$gutter: $space-8;
+
+$stack-xs: $space-1; // title → subtitle
+$stack-sm: $space-2; // heading → subheading
+$stack-md: $space-4; // heading → paragraph
+$stack-lg: $space-6; // section title → content
+$stack-xl: $space-8; // block → block
+$stack-2xl: $space-10; // content → button
+
+$btn-px: $space-6;
+
+// =============================================================
+// Layout, shape & motion
+// =============================================================
+$container: 1120px;
+$container-narrow: 720px; // course menu, links, shop information
+$breakpoints: (
+  md: 768px,
+  lg: 1024px,
+);
+
+$header-height: 68px; // compact (scrolled) header: 12px padding + 44px menu button + 12px
+
+$radius-sm: 2px;
+$radius-full: 50%;
+
+$transition: 0.3s ease;

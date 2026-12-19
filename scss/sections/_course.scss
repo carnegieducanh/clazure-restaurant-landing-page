@@ -1,0 +1,31 @@
+@use '../abstracts' as *;
+
+.course {
+  overflow: hidden; // clips the round photos that bleed off the screen on phones
+  padding-block: $section-y;
+  background-color: $bg-dark;
+  color: $text-on-dark;
+  text-align: center;
+
+  &__list {
+    display: grid;
+    gap: $space-12;
+    max-width: $container-narrow;
+    margin: $stack-xl auto 0;
+  }
+
+  &__divider {
+    justify-self: center;
+    width: 50%;
+    border: 0;
+    border-top: 1px solid $border-on-dark-subtle;
+  }
+
+  &__button {
+    margin-top: $stack-2xl;
+  }
+
+  @include mq(md) {
+    @include container;
+  }
+}

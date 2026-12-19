@@ -1,0 +1,86 @@
+@use '../abstracts' as *;
+
+// Zig-zag of text panels and dish photos; a 3 × 2 checkerboard from md
+.cuisine {
+  background-color: $bg-light;
+  color: $text-primary;
+
+  &__list {
+    display: grid;
+    gap: $space-1;
+    padding: $space-1;
+  }
+
+  &__item {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas: 'body image';
+    gap: $space-1;
+
+    &:nth-child(even) {
+      grid-template-areas: 'image body';
+    }
+  }
+
+  &__body {
+    display: grid;
+    grid-area: body;
+    place-content: center;
+    justify-items: center;
+    padding: $space-4 $space-2;
+    text-align: center;
+  }
+
+  &__title {
+    padding: 0 0.75em $space-2;
+    border-bottom: 1px solid $border-on-light;
+    font-size: $fs-subheading-jp;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+  }
+
+  &__text {
+    margin-top: $space-4;
+    color: $text-secondary;
+    letter-spacing: 0.05em;
+
+    @include text-body-sm;
+  }
+
+  &__image {
+    grid-area: image;
+
+    @include cover-image(9 / 8);
+  }
+
+  &__more {
+    display: grid;
+    place-items: center;
+    padding: $space-4;
+    background-color: $bg-dark-alt;
+  }
+
+  @include mq(md) {
+    &__list {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      @include container($space-1);
+    }
+
+    // Equal rows: the text panel is as tall as the square photo
+    &__item {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      grid-template-areas: 'body' 'image';
+
+      &:nth-child(even) {
+        grid-template-areas: 'image' 'body';
+      }
+    }
+
+    &__image {
+      aspect-ratio: 1;
+    }
+  }
+}

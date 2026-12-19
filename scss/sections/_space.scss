@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Three portrait photos, the middle one larger: Birthday · Anniversary · Special Dinner
+.space {
+  padding-top: $section-y;
+  padding-bottom: $space-8;
+  background-color: $bg-dark-alt;
+  color: $text-on-dark;
+  text-align: center;
+
+  &__text {
+    margin-top: $stack-md;
+    color: $text-on-dark-2;
+
+    @include text-body-sm;
+  }
+
+  &__gallery {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr);
+    align-items: center;
+    gap: $space-3;
+    max-width: $container-narrow;
+    margin: $stack-2xl auto 0;
+  }
+
+  &__figure {
+    display: grid;
+    gap: $space-2;
+  }
+
+  &__label {
+    font-family: $font-en;
+    font-size: $fs-meta-en;
+    line-height: 1.3;
+  }
+
+  &__image {
+    @include cover-image(4 / 7);
+  }
+
+  @include mq(md) {
+    @include container;
+  }
+}

@@ -1,0 +1,57 @@
+@use '../abstracts' as *;
+
+.floor {
+  padding-block: $section-y;
+  background-color: $bg-dark;
+  color: $text-on-dark;
+
+  @include container;
+
+  &__map {
+    position: relative;
+    width: min(100%, 280px);
+    margin: $stack-lg auto 0;
+  }
+
+  // Position comes from inline --x / --y (percent of the map image)
+  &__badge {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    min-width: 2em;
+    padding: 0 $space-1;
+    border-radius: $radius-sm;
+    background-color: $bg-dark;
+    font-family: $font-en;
+    font-size: $fs-badge;
+    font-weight: 500;
+    line-height: 1.6;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  &__rooms {
+    display: grid;
+    gap: $space-16;
+    width: min(100%, 280px);
+    margin: $space-16 auto 0;
+  }
+
+  @include mq(md) {
+    &__map {
+      width: 360px;
+    }
+
+    &__rooms {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: $space-12 $space-8;
+      width: auto;
+    }
+  }
+
+  @include mq(lg) {
+    &__rooms {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

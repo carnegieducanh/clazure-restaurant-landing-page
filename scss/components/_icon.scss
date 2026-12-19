@@ -1,0 +1,24 @@
+@use '../abstracts' as *;
+
+// Remix Icon glyphs from the inline SVG sprite at the top of <body>
+.icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 1.15em;
+  height: 1.15em;
+  max-width: none; // keeps its size inside auto-sized grid columns
+  fill: currentColor;
+  transition: transform $transition;
+
+  // Small triangles next to a label (▸ ▷)
+  &--sm {
+    width: 0.9em;
+    height: 0.9em;
+    vertical-align: -0.1em; // sits on the text line when the icon is inline
+  }
+}
+
+// Icons slide slightly when their link is hovered
+a:hover .icon {
+  transform: translateX(3px);
+}

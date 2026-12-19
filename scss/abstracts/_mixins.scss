@@ -1,0 +1,41 @@
+@use 'sass:map';
+@use 'variables' as *;
+
+// Mobile-first media query: @include mq(lg) { … }
+@mixin mq($breakpoint) {
+  @media (min-width: map.get($breakpoints, $breakpoint)) {
+    @content;
+  }
+}
+
+// Inline padding that lines content up with the centered container,
+// so full-width sections need no extra wrapper element.
+@mixin container($gutter: $gutter) {
+  padding-inline: max(#{$gutter}, calc((100% - #{$container}) / 2));
+}
+
+// Photo that fills its column at a fixed ratio, cropped to fit
+@mixin cover-image($ratio) {
+  width: 100%;
+  aspect-ratio: $ratio;
+  object-fit: cover;
+}
+
+// Shared text styles
+@mixin text-heading-jp {
+  font-size: $fs-heading-jp;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.12em;
+}
+
+@mixin text-body-sm {
+  font-size: $fs-body-sm;
+  line-height: 1.8;
+}
+
+// meta · nav · button
+@mixin text-meta {
+  font-size: $fs-body-sm;
+  letter-spacing: 0.1em;
+}

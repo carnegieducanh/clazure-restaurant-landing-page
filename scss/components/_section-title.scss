@@ -1,0 +1,16 @@
+@use '../abstracts' as *;
+
+// Centered section heading: 特別な日に… · ディナーコース例 · 空間・サービスの価値 · Floor map
+.section-title {
+  text-align: center;
+
+  @include text-heading-jp;
+
+  &--en {
+    font-family: $font-en;
+    font-size: $fs-heading-en;
+    font-weight: 400;
+    line-height: 1.3;
+    letter-spacing: 0.02em;
+  }
+}

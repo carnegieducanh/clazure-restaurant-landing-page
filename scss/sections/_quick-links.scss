@@ -1,0 +1,45 @@
+@use '../abstracts' as *;
+
+// Clazure・DINING · ruled list of links, Japanese label over English
+.quick-links {
+  padding: $space-2 $space-6 $space-12;
+  background-color: $bg-dark-alt;
+  color: $text-on-dark;
+  font-family: $font-sans;
+
+  &__title {
+    font-size: $fs-caption;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+    text-align: center;
+  }
+
+  &__list {
+    max-width: $container-narrow;
+    margin: $stack-lg auto 0;
+    border-top: 1px solid $border-on-dark-subtle;
+  }
+
+  &__link {
+    display: grid;
+    padding-block: $space-3;
+    border-bottom: 1px solid $border-on-dark-subtle;
+    font-size: $fs-body;
+    line-height: 1.5;
+    transition: color $transition;
+
+    &:hover {
+      color: $accent-on-dark;
+    }
+  }
+
+  &__sub {
+    color: $text-on-dark-2;
+    font-size: $fs-caption;
+    letter-spacing: 0.04em;
+  }
+
+  @include mq(md) {
+    @include container;
+  }
+}

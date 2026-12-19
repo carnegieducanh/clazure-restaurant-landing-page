@@ -1,0 +1,101 @@
+@use '../abstracts' as *;
+
+// Short photo banner: logo and tagline centered on each other on the left,
+// phone and course links at the bottom, split by a rule at the center.
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-rows: 1fr auto auto 1fr auto;
+  justify-items: center;
+  min-height: clamp(280px, 75vw, 100svh);
+  padding-top: $space-16; // clears the fixed menu button
+  padding-bottom: $space-2;
+  color: $text-on-dark;
+  text-align: center;
+
+  @include container($space-6);
+
+  // Photo darkened by the bg-deep overlay, with an extra shade under the logo
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(90deg, rgba($bg-deep, 0.55), rgba($bg-deep, 0) 65%), $overlay-gradient;
+  }
+
+  &__image {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__logo {
+    grid-row: 2;
+    font-family: $font-en;
+    font-size: $fs-logo;
+    line-height: 1.2;
+    letter-spacing: 0.02em;
+  }
+
+  &__tagline {
+    grid-row: 3;
+    margin-top: $stack-sm;
+    font-size: $fs-subheading-jp;
+    line-height: 1.8;
+    letter-spacing: 0.1em;
+  }
+
+  &__actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-column: 1 / -1;
+    grid-row: 5;
+    justify-self: stretch;
+    margin-inline: -$space-6; // full width on phones, where the side padding is 24px
+  }
+
+  &__action:first-child {
+    justify-self: end;
+  }
+
+  &__action + &__action {
+    position: relative;
+    justify-self: start;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 0;
+      height: 1.2em;
+      border-left: 1px solid $border-on-dark;
+      transform: translateY(-50%);
+    }
+  }
+
+  &__link {
+    display: inline-block;
+    padding: $space-3 $space-4;
+    font-size: $fs-caption;
+    line-height: 1.5;
+    letter-spacing: 0.05em;
+    text-wrap: balance;
+    transition: color $transition;
+
+    &:hover {
+      color: $accent-on-dark;
+    }
+  }
+
+  &__link--tel {
+    font-family: $font-en;
+    font-size: $fs-meta-en;
+    white-space: nowrap;
+  }
+}
